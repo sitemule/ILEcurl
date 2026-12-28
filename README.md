@@ -58,6 +58,10 @@ Edit in a clone on your PC and let `.sitemule/sync_build.sh` copy it to the IBM 
 
 Each sync leaves `GIT-MANAGED.md` in the IBM i folder: it is a copy of the repo, so edit here, not there.
 
+### Test
+`test/arguments.sh [library]` runs on the IBM i, from the project folder. It checks that the url and the cURL 
+parameters arrive at a server as they were given.
+
 ### Using ILEcurl
 the syntax is 
 
@@ -72,9 +76,16 @@ variables - otherwise look in the UTF-8 examples
 #### url
 The url can use the protocols http and https
 
+The url is handed over to cURL as one argument, exactly as you give it: a `$` as in `?$filter=...` needs no 
+backslash (one before it is still removed). Values you put into the url have to be url-encoded by your program.
+
 #### cURL parameters 
 This is the extra curl command parameter - note the `input` parameter is a separate parameter so you don't 
 have to escape the input
+
+The parameters are split into words the way a shell does it, with `'...'`, `"..."` and backslash, and each word is 
+handed over to cURL as it is. Shell variables, pipes and redirection are not supported. The words are options for 
+cURL, so never build them from untrusted input.
 
 #### input data
 Like the result it is transferred in UTF-8 and converted by the prototype. The contents type ( form, json, XML etc) can be used however you need to set the `Content-type` accordingly.
